@@ -1,580 +1,108 @@
 <!doctype html>
 <html lang="pt-PT">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Comparador de Custos: Elétrico vs Combustão</title>
-  <style>
-    *{box-sizing:border-box}
-    body{margin:0;font-family:Inter,"Segoe UI",Arial,sans-serif;background:#eef4ff;color:#102033;padding:24px}
-    .wrap{max-width:1050px;margin:auto}
-    header,.card{background:#fff;border:1px solid #d7e2f2;border-radius:18px;box-shadow:0 12px 34px #d7e2f2;margin-bottom:18px;padding:20px}
-    h1{margin:0;font-size:clamp(1.5rem,3vw,2.1rem)}
-    h2{margin:0 0 14px}
-    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-    .full{grid-column:1/-1}
-    label{display:block;font-weight:700;margin:10px 0 6px}
-    input,select{width:100%;min-height:44px;border:1px solid #bdcbe0;border-radius:12px;padding:10px;font-size:1rem;background:#f8fbff}
-    .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-    button,.btn{border:0;border-radius:12px;background:#2563eb;color:#fff;font-weight:800;padding:12px 15px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;min-height:42px}
-    .btn2{background:#0f766e}
-    .btn3{background:#fff;color:#075985;border:1px solid #bae6fd}
-    .status{margin:12px 0;padding:11px;border-radius:12px;background:#eef8ff;border:1px solid #bae6fd;color:#075985}
-    .ok{background:#e8fff3;border-color:#bbf7d0;color:#0f7a43}
-    .bad{background:#fff1f2;border-color:#fecdd3;color:#9f1239}
-    .result{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
-    .box{border:1px solid #dbe5f4;border-radius:14px;background:#f8fbff;padding:12px}
-    .big{font-size:1.25rem;font-weight:900}
-    .comparison-title{text-align:center;font-size:1.08rem;color:#475569;margin:2px 0 14px}
-    .comparison-title strong{color:#0f172a;font-size:1.2rem}
-    .comparison-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:14px}
-    .compare-card{border:2px solid #dbe5f4;border-radius:18px;padding:18px;text-align:center}
-    .compare-card.electric{background:#ecfdf5;border-color:#86efac}
-    .compare-card.fuel{background:#fff7ed;border-color:#fdba74}
-    .compare-label{font-weight:800;font-size:1.05rem;margin-bottom:6px}
-    .compare-value{font-size:clamp(2rem,5vw,2.8rem);line-height:1;font-weight:950;color:#0f172a;margin:8px 0}
-    .compare-sub{color:#64748b;font-size:.95rem}
-    .savings-banner{display:flex;align-items:center;justify-content:space-between;gap:16px;border:1px solid #bfdbfe;background:#eff6ff;border-radius:16px;padding:15px 18px;margin:0 0 18px}
-    .savings-main{font-size:1.12rem;font-weight:800;color:#0f172a}
-    .savings-main strong{font-size:1.45rem;color:#166534}
-    .savings-percent{font-weight:800;color:#1d4ed8;text-align:right}
-    .details-title{font-weight:800;color:#475569;margin:4px 0 9px}
-    .details-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
-    .detail-box{border:1px solid #e2e8f0;border-radius:12px;background:#f8fafc;padding:11px 12px}
-    .detail-label{color:#64748b;font-size:.9rem;margin-bottom:3px}
-    .detail-value{font-weight:900;font-size:1.08rem;color:#0f172a}
-    .actions{display:none;flex-wrap:wrap;gap:10px;margin-top:12px}
-    .actions>*{min-height:44px}
-    .map{width:100%;height:340px;border:0;border-radius:14px;background:#dbeafe}
-    .muted{color:#5b6b84;line-height:1.5}
-    .buttons{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
-    .tariffs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-    .tariff{border:1px solid #e9d5ff;border-radius:14px;background:#faf5ff;padding:12px}
-    .price{font-weight:900;color:#5b21b6}
-    .hidden{display:none!important}
-    @media(max-width:850px){body{padding:12px}.grid,.row,.result,.tariffs,.comparison-grid,.details-grid{grid-template-columns:1fr}.savings-banner{align-items:flex-start;flex-direction:column}.savings-percent{text-align:left}}
-  </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101e2b">
+  <title>Elétrico ou combustão? · EletriGO</title>
+  <link rel="stylesheet" href="comparacao.css">
+  <script src="comparacao.js" defer></script>
 </head>
 <body>
-  <div class="wrap">
-    <header>
-      <h1>Comparador de Custos: Elétrico vs Combustão</h1>
-      <p class="muted">Compare carregamento elétrico com viatura de combustão, de forma rápida e clara.</p>
-    </header>
+  <header class="masthead">
+    <div class="mast-inner">
+      <a class="brand" href="https://eletrigo.pt/" aria-label="EletriGO by AutoValorPT">
+        <b>Eletri<span>GO</span></b><small>by AutoValorPT</small>
+      </a>
+      <a class="stock" href="https://autovalorpt-assistente.vercel.app/eletricos.html">Ver elétricos <span aria-hidden="true">↗︎</span></a>
+    </div>
+  </header>
 
-    <main class="grid">
-      <section class="card">
-        <h2>1. Dados do veículo elétrico</h2>
+  <main>
+    <h1>Elétrico ou combustão?</h1>
+    <p class="intro">Compara o custo de carregar e de abastecer para os mesmos quilómetros.</p>
 
-        <label for="bateria">Capacidade da bateria (kWh)</label>
-        <input id="bateria" type="number" min="40" max="200" step="1" value="54">
-
-        <div class="row">
-          <div>
-            <label for="socInicial">% atual da bateria</label>
-            <input id="socInicial" type="number" min="0" max="99" value="18">
-          </div>
-          <div>
-            <label for="socFinal">% alvo da bateria</label>
-            <input id="socFinal" type="number" min="1" max="100" value="80">
+    <noscript>Ativa o JavaScript para calcular os custos.</noscript>
+    <div class="layout">
+      <section class="setup" aria-label="Os teus percursos">
+        <div class="distance-group">
+          <label for="distance">Quilómetros por mês</label>
+          <div class="stepper">
+            <button type="button" id="decrease" aria-label="Menos 100 quilómetros">−</button>
+            <div class="distance-field">
+              <input id="distance" type="text" inputmode="numeric" value="1000" required>
+              <span aria-hidden="true">km</span>
+            </div>
+            <button type="button" id="increase" aria-label="Mais 100 quilómetros">+</button>
           </div>
         </div>
 
-        <label for="potencia">Potência de carga (kW)</label>
-        <select id="potencia">
-          <option value="2.3">2,3 kW – Tomada Schuko</option>
-          <option value="3.25" selected>3,25 kW – Wallbox / tomada dedicada</option>
-          <option value="3.7">3,7 kW – Wallbox 16 A</option>
-          <option value="5.75">5,75 kW – Contrato 25 A</option>
-          <option value="7.4">7,4 kW – Wallbox 32 A</option>
-          <option value="11">11 kW – Trifásico</option>
-          <option value="custom">Outro valor</option>
-        </select>
+        <fieldset>
+          <legend>Onde carregas o elétrico?</legend>
+          <div class="choices">
+            <label><input type="radio" name="charging" value="home" checked><span>Em casa</span></label>
+            <label><input type="radio" name="charging" value="public"><span>Posto público</span></label>
+          </div>
+        </fieldset>
 
-        <div id="linhaCustom" style="display:none">
-          <label for="potenciaCustom">Potência manual (kW)</label>
-          <input id="potenciaCustom" type="number" step="0.1" placeholder="Ex.: 3.2">
-        </div>
-
-        <label for="consumo">Consumo médio (kWh / 100 km)</label>
-        <input id="consumo" type="number" min="5" max="40" step="0.1" value="14">
-
-        <label for="precoKwh">Preço da energia (€ / kWh)</label>
-        <input id="precoKwh" type="number" min="0" step="0.0001" value="0.1496">
+        <fieldset>
+          <legend>Que combustível usas?</legend>
+          <div class="choices">
+            <label><input type="radio" name="fuel" value="petrol" checked><span>Gasolina</span></label>
+            <label><input type="radio" name="fuel" value="diesel"><span>Gasóleo</span></label>
+          </div>
+        </fieldset>
       </section>
 
-      <section class="card">
-        <h2>2. Dados da viatura de combustão</h2>
-
-        <label for="tipoCombustivel">Tipo de combustível</label>
-        <select id="tipoCombustivel">
-          <option value="gasolina" selected>Gasolina</option>
-          <option value="gasoleo">Gasóleo</option>
-        </select>
-
-        <div class="row">
-          <div>
-            <label for="precoCombustivel">Preço usado no cálculo (€ / litro)</label>
-            <input id="precoCombustivel" type="number" min="0" step="0.001" value="1.777">
-          </div>
-          <div>
-            <label for="consumoCombustao">Consumo (L / 100 km)</label>
-            <input id="consumoCombustao" type="number" min="0" step="0.1" value="6">
+      <section class="result" aria-label="Comparação de custos" aria-live="polite" aria-atomic="true">
+        <div id="resultError" hidden></div>
+        <div id="results" hidden>
+          <h2 id="differenceLabel"></h2>
+          <strong id="difference"></strong>
+          <p id="resultDistance"></p>
+          <div class="chart">
+            <div class="bar-label"><span>Elétrico</span><strong id="electricCost"></strong></div>
+            <div class="track" aria-hidden="true"><div class="fill electric" id="electricBar"></div></div>
+            <div class="bar-label"><span id="fuelLabel"></span><strong id="fuelCost"></strong></div>
+            <div class="track" aria-hidden="true"><div class="fill thermal" id="fuelBar"></div></div>
           </div>
         </div>
-
-        <div class="row">
-          <div>
-            <label for="precoGasolina95">Gasolina 95 (€ / litro)</label>
-            <input id="precoGasolina95" type="number" min="0" step="0.001" value="1.777">
-          </div>
-          <div>
-            <label for="precoGasoleoSimples">Gasóleo simples (€ / litro)</label>
-            <input id="precoGasoleoSimples" type="number" min="0" step="0.001" value="1.715">
-          </div>
-        </div>
-
-        <div class="buttons">
-          <button id="btnCombustiveis" class="btn2" type="button">Atualizar preços dos combustíveis</button>
-        </div>
-        <div id="estadoCombustiveis" class="status" aria-live="polite">A carregar preços guardados...</div>
       </section>
+    </div>
 
-      <div class="full">
-        <button id="btnCalcular" type="button" style="width:100%">Calcular comparação</button>
+    <details class="settings">
+      <summary>Ajustar preços e consumos</summary>
+      <div class="settings-body">
+        <div class="settings-grid">
+          <fieldset>
+            <legend>Elétrico</legend>
+            <label for="electricRate">Eletricidade <span>(€/kWh)</span></label>
+            <input id="electricRate" type="text" inputmode="decimal" value="0,1496" required>
+            <label for="evUse">Consumo <span>(kWh/100 km)</span></label>
+            <input id="evUse" type="text" inputmode="decimal" value="14" required>
+          </fieldset>
+          <fieldset>
+            <legend id="settingsFuel">Gasolina</legend>
+            <label for="fuelRate">Combustível <span>(€/L)</span></label>
+            <input id="fuelRate" type="text" inputmode="decimal" value="1,777" required>
+            <label for="fuelUse">Consumo <span>(L/100 km)</span></label>
+            <input id="fuelUse" type="text" inputmode="decimal" value="6" required>
+          </fieldset>
+        </div>
+        <p>Os consumos e as tarifas de eletricidade são exemplos. Para maior precisão, usa o consumo medido na tomada e o preço final por kWh com taxas incluídas.</p>
+        <p id="priceSource" role="status">A consultar os preços de referência dos combustíveis…</p>
+        <button id="refreshFuel" type="button" class="secondary">Repor preços de referência</button>
       </div>
-
-      <section class="card full">
-        <h2>3. Comparação de custos</h2>
-        <div id="resultado" class="muted">Introduza os dados e clique em “Calcular comparação”.</div>
-        <div id="acoesResultado" class="actions">
-          <a class="btn btn2" href="https://autovalorpt-assistente.vercel.app/eletricos.html">Ver elétricos disponíveis</a>
-          <button id="btnImprimir" type="button">Imprimir</button>
-          <button id="btnPartilhar" type="button">Partilhar</button>
-        </div>
-      </section>
-
-      <section class="card full">
-        <h2>4. Postos de carregamento próximos</h2>
-        <p class="muted">Mapa público Open Charge Map. Por defeito abre em Almada.</p>
-        <div class="buttons">
-          <button id="btnCarregadores" class="btn2" type="button">Usar a minha localização</button>
-          <a id="btnAbrirMapaOCM" class="btn btn3" href="https://map.openchargemap.io/?latitude=38.68000&longitude=-9.15600&zoom=13" target="_blank" rel="noopener">Abrir mapa completo</a>
-        </div>
-        <div id="estadoCarregadores" class="status">Mapa Open Charge Map carregado em Almada.</div>
-        <iframe id="mapaOpenChargeMap" class="map" title="Mapa Open Charge Map" loading="lazy" src="https://map.openchargemap.io/?latitude=38.68000&longitude=-9.15600&zoom=13"></iframe>
-      </section>
-
-      <section class="card full">
-        <h2>5. Tarifários de carregamento</h2>
-        <p class="muted">Consulta através da API Aberta.</p>
-        <div class="buttons">
-          <button id="btnTarifarios" class="btn2" type="button">Atualizar tarifários</button>
-          <a class="btn btn3" href="https://api.apiaberta.pt/v1/ev/tariffs" target="_blank" rel="noopener">Abrir dados da API</a>
-        </div>
-        <div id="estadoTarifarios" class="status">A carregar tarifários da API Aberta...</div>
-        <div id="listaTarifarios" class="tariffs"></div>
-      </section>
-    </main>
-  </div>
-
-  <script>
-    const $ = id => document.getElementById(id);
-
-    const apiTariffs = 'https://api.apiaberta.pt/v1/ev/tariffs';
-    const localFuel = 'data/precos-combustiveis.json';
-    const timeoutMs = 10000;
-
-    function noCache(url) {
-      return url + (url.includes('?') ? '&' : '?') + '_=' + Date.now();
-    }
-
-    async function getJson(url) {
-      const controller = new AbortController();
-      const timeout = setTimeout(() => controller.abort(), timeoutMs);
-
-      try {
-        const response = await fetch(noCache(url), {
-          headers: { Accept: 'application/json' },
-          cache: 'no-store',
-          signal: controller.signal
-        });
-
-        const text = await response.text();
-        if (!response.ok) throw new Error('HTTP ' + response.status);
-        return JSON.parse(text);
-      } finally {
-        clearTimeout(timeout);
-      }
-    }
-
-    function norm(value) {
-      return String(value || '')
-        .toLowerCase()
-        .normalize('NFD')
-        .replace(/[\u0300-\u036f]/g, '');
-    }
-
-    function n(value) {
-      if (typeof value === 'number') return value;
-      if (value === null || value === undefined) return NaN;
-      const parsed = Number.parseFloat(String(value).replace('€', '').replace(/\s/g, '').replace(',', '.'));
-      return Number.isFinite(parsed) ? parsed : NaN;
-    }
-
-    function exists(value) {
-      return value !== null && value !== undefined && value !== '';
-    }
-
-    function flat(object, prefix = '', out = []) {
-      if (!object || typeof object !== 'object') return out;
-
-      Object.entries(object).forEach(([key, value]) => {
-        const nextKey = prefix ? prefix + '_' + key : key;
-
-        if (Array.isArray(value)) {
-          value.forEach((item, index) => {
-            if (item && typeof item === 'object') flat(item, nextKey + '_' + index, out);
-            else if (exists(item)) out.push([nextKey, item]);
-          });
-        } else if (value && typeof value === 'object') {
-          flat(value, nextKey, out);
-        } else if (exists(value)) {
-          out.push([nextKey, value]);
-        }
-      });
-
-      return out;
-    }
-
-    function list(data) {
-      if (Array.isArray(data)) return data;
-      for (const key of ['data', 'results', 'prices', 'items', 'fuels', 'combustiveis', 'tariffs']) {
-        if (Array.isArray(data && data[key])) return data[key];
-      }
-      return Object.values(data || {}).find(Array.isArray) || [];
-    }
-
-    function average(values) {
-      return values.length ? values.reduce((sum, value) => sum + value, 0) / values.length : null;
-    }
-
-    function price(record) {
-      const values = flat(record)
-        .filter(([key]) => {
-          const cleanKey = norm(key);
-          return cleanKey.includes('preco') || cleanKey.includes('price') || cleanKey.includes('pvp') || cleanKey.includes('valor') || cleanKey.includes('eur');
-        })
-        .map(([, value]) => n(value))
-        .filter(value => Number.isFinite(value) && value > 0.5 && value < 3.5);
-
-      return values.length ? values[0] : null;
-    }
-
-    function byKey(data, required, excluded = []) {
-      return average(
-        flat(data)
-          .filter(([key]) => {
-            const cleanKey = norm(key);
-            return required.every(term => cleanKey.includes(norm(term))) && !excluded.some(term => cleanKey.includes(norm(term)));
-          })
-          .map(([, value]) => n(value))
-          .filter(value => Number.isFinite(value) && value > 0.5 && value < 3.5)
-      );
-    }
-
-    function byList(items, required, excluded = []) {
-      return average(
-        items
-          .filter(item => {
-            const text = norm(JSON.stringify(item));
-            return required.every(term => text.includes(norm(term))) && !excluded.some(term => text.includes(norm(term)));
-          })
-          .map(price)
-          .filter(value => value !== null)
-      );
-    }
-
-    function firstDate(data) {
-      const values = flat(data)
-        .filter(([key]) => {
-          const cleanKey = norm(key);
-          return cleanKey.endsWith('date') || cleanKey.endsWith('data') || cleanKey.endsWith('updated_at') || cleanKey.endsWith('atualizadoem');
-        })
-        .map(([, value]) => String(value).slice(0, 10))
-        .filter(Boolean);
-
-      return values[0] || '';
-    }
-
-    function exactFuel(items, slug) {
-      const record = items.find(item => norm(item && item.fuel_slug) === norm(slug));
-      return record ? n(record.avg_price_eur) || price(record) : null;
-    }
-
-    function extractFuel(data) {
-      const items = list(data);
-      const gasolina =
-        n(data && data.gasolina95) ||
-        exactFuel(items, 'gasoline_95') ||
-        byKey(data, ['gasolina', '95'], ['aditivada', 'premium', 'especial']) ||
-        byKey(data, ['gasoline', '95'], ['premium']) ||
-        byList(items, ['gasolina', '95'], ['aditivada', 'premium', 'especial']) ||
-        byList(items, ['gasoline', '95'], ['plus', 'premium', 'especial']);
-
-      const gasoleo =
-        n(data && data.gasoleoSimples) ||
-        exactFuel(items, 'diesel') ||
-        byKey(data, ['gasoleo', 'simples'], ['aditivado', 'premium', 'especial', 'agricola', 'aquecimento']) ||
-        byKey(data, ['gasóleo', 'simples'], ['aditivado', 'premium', 'especial', 'agricola', 'aquecimento']) ||
-        byList(items, ['gasoleo', 'simples'], ['aditivado', 'premium', 'especial', 'agricola', 'aquecimento']) ||
-        byList(items, ['gasóleo', 'simples'], ['aditivado', 'premium', 'especial', 'agricola', 'aquecimento']) ||
-        byList(items, ['diesel'], ['plus', 'premium', 'colored', 'heating']);
-
-      return {
-        gasolina,
-        gasoleo,
-        data: data.data || firstDate(data),
-        fonte: data.fonte || data.source || 'ficheiro local'
-      };
-    }
-
-    function syncFuel() {
-      const tipoCombustivel = $('tipoCombustivel');
-      const precoCombustivel = $('precoCombustivel');
-
-      if (!tipoCombustivel.value) tipoCombustivel.value = 'gasolina';
-      if (tipoCombustivel.value === 'gasolina') precoCombustivel.value = $('precoGasolina95').value;
-      if (tipoCombustivel.value === 'gasoleo') precoCombustivel.value = $('precoGasoleoSimples').value;
-    }
-
-    async function updateFuel() {
-      const estadoCombustiveis = $('estadoCombustiveis');
-      estadoCombustiveis.className = 'status';
-      estadoCombustiveis.textContent = 'A carregar preços médios guardados pelo GitHub...';
-
-      try {
-        const data = await getJson(localFuel);
-        const prices = extractFuel(data);
-
-        if (!prices.gasolina || !prices.gasoleo) {
-          throw new Error('sem preços reconhecidos no ficheiro local');
-        }
-
-        $('precoGasolina95').value = Number(prices.gasolina).toFixed(3);
-        $('precoGasoleoSimples').value = Number(prices.gasoleo).toFixed(3);
-        syncFuel();
-
-        estadoCombustiveis.className = 'status ok';
-        estadoCombustiveis.textContent = 'Preços carregados de ' + prices.fonte + ' · dados de ' + (prices.data || 'data não indicada') + '. O GitHub atualiza este ficheiro automaticamente todos os dias.';
-      } catch (error) {
-        console.warn('Falha ao carregar preços guardados:', error);
-        estadoCombustiveis.className = 'status bad';
-        estadoCombustiveis.textContent = 'Não foi possível ler o ficheiro de preços atualizado. Mantêm-se os valores preenchidos; pode alterá-los manualmente.';
-      }
-    }
-
-    function formatCurrency(value) {
-      return Number(value).toLocaleString('pt-PT', { style: 'currency', currency: 'EUR' });
-    }
-
-    function formatNumber(value, digits = 2) {
-      return Number(value).toLocaleString('pt-PT', { minimumFractionDigits: digits, maximumFractionDigits: digits });
-    }
-
-    function formatHours(hours) {
-      const totalMinutes = Math.round(hours * 60);
-      const h = Math.floor(totalMinutes / 60);
-      const m = totalMinutes % 60;
-      if (h <= 0) return m + ' min';
-      if (m === 0) return h + ' h';
-      return h + ' h ' + m + ' min';
-    }
-
-    function calc() {
-      const cap = n($('bateria').value);
-      const si = n($('socInicial').value);
-      const sf = n($('socFinal').value);
-      const pot = $('potencia').value === 'custom' ? n($('potenciaCustom').value) : n($('potencia').value);
-      const pk = n($('precoKwh').value);
-      const cons = n($('consumo').value);
-      const pc = n($('precoCombustivel').value);
-      const cc = n($('consumoCombustao').value);
-      const resultado = $('resultado');
-      const acoesResultado = $('acoesResultado');
-
-      function err(message) {
-        resultado.className = 'status bad';
-        resultado.textContent = message;
-        acoesResultado.style.display = 'none';
-      }
-
-      if (!Number.isFinite(cap) || cap < 1) return err('Verifique a capacidade da bateria.');
-      if (!Number.isFinite(si) || !Number.isFinite(sf) || sf <= si || si < 0 || sf > 100) return err('Verifique as percentagens da bateria.');
-      if (!Number.isFinite(pot) || pot <= 0) return err('Verifique a potência de carregamento.');
-      if (!Number.isFinite(pk) || pk < 0) return err('Verifique o preço da energia.');
-      if (!Number.isFinite(cons) || cons <= 0) return err('Verifique o consumo elétrico.');
-      if (!Number.isFinite(pc) || pc <= 0) return err('Verifique o preço do combustível.');
-      if (!Number.isFinite(cc) || cc <= 0) return err('Verifique o consumo da viatura de combustão.');
-
-      const energiaCarregada = cap * ((sf - si) / 100);
-      const custoCarga = energiaCarregada * pk;
-      const tempoCarga = energiaCarregada / pot;
-      const autonomiaAdicionada = energiaCarregada / cons * 100;
-      const custoEletrico100 = cons * pk;
-      const custoCombustao100 = cc * pc;
-      const poupanca100 = custoCombustao100 - custoEletrico100;
-      const percentagemPoupanca = custoCombustao100 > 0 ? (poupanca100 / custoCombustao100) * 100 : 0;
-      const custoEletricoKm = custoEletrico100 / 100;
-      const custoCombustaoKm = custoCombustao100 / 100;
-      const custoCombustaoTotal = custoCombustaoKm * autonomiaAdicionada;
-      const poupancaTotal = custoCombustaoTotal - custoCarga;
-
-      resultado.className = '';
-      resultado.innerHTML = `
-        <div class="comparison-title">Comparação para percorrer <strong>${formatNumber(autonomiaAdicionada, 0)} km</strong></div>
-
-        <div class="comparison-grid">
-          <div class="compare-card electric">
-            <div class="compare-label">⚡ Elétrico</div>
-            <div class="compare-value">${formatCurrency(custoCarga)}</div>
-            <div class="compare-sub">custo total desta carga</div>
-          </div>
-          <div class="compare-card fuel">
-            <div class="compare-label">⛽ Combustão</div>
-            <div class="compare-value">${formatCurrency(custoCombustaoTotal)}</div>
-            <div class="compare-sub">combustível para os mesmos ${formatNumber(autonomiaAdicionada, 0)} km</div>
-          </div>
-        </div>
-
-        <div class="savings-banner">
-          <div class="savings-main">💰 Poupa <strong>${formatCurrency(poupancaTotal)}</strong> nesta distância</div>
-          <div class="savings-percent">${formatNumber(percentagemPoupanca, 1)}% mais barato em elétrico</div>
-        </div>
-
-        <div class="details-title">Detalhes do cálculo</div>
-        <div class="details-grid">
-          <div class="detail-box"><div class="detail-label">Energia carregada</div><div class="detail-value">${formatNumber(energiaCarregada)} kWh</div></div>
-          <div class="detail-box"><div class="detail-label">Tempo estimado</div><div class="detail-value">${formatHours(tempoCarga)}</div></div>
-          <div class="detail-box"><div class="detail-label">Elétrico / 100 km</div><div class="detail-value">${formatCurrency(custoEletrico100)}</div></div>
-          <div class="detail-box"><div class="detail-label">Combustão / 100 km</div><div class="detail-value">${formatCurrency(custoCombustao100)}</div></div>
-        </div>
-        <p class="muted">Custo por km: elétrico ${formatCurrency(custoEletricoKm)} · combustão ${formatCurrency(custoCombustaoKm)}. Valores estimados; confirme sempre consumos reais, perdas de carregamento e preço final do posto/tarifário.</p>
-      `;
-      acoesResultado.style.display = 'flex';
-    }
-
-    function mapUrl(latitude, longitude) {
-      return 'https://map.openchargemap.io/?latitude=' + encodeURIComponent(latitude.toFixed(5)) + '&longitude=' + encodeURIComponent(longitude.toFixed(5)) + '&zoom=13';
-    }
-
-    function useLocation() {
-      const estadoCarregadores = $('estadoCarregadores');
-
-      if (!navigator.geolocation) {
-        estadoCarregadores.textContent = 'O navegador não permite obter localização.';
-        return;
-      }
-
-      estadoCarregadores.textContent = 'A pedir permissão para usar a sua localização...';
-      navigator.geolocation.getCurrentPosition(
-        position => {
-          const url = mapUrl(position.coords.latitude, position.coords.longitude);
-          $('mapaOpenChargeMap').src = url;
-          $('btnAbrirMapaOCM').href = url;
-          estadoCarregadores.textContent = 'Mapa centrado na sua localização.';
-        },
-        () => {
-          estadoCarregadores.textContent = 'Localização não autorizada. O mapa continua centrado em Almada.';
-        },
-        { enableHighAccuracy: true, timeout: 10000, maximumAge: 300000 }
-      );
-    }
-
-    function firstText(data, keys) {
-      for (const key of keys) {
-        const value = data && data[key];
-        if ((typeof value === 'string' || typeof value === 'number' || typeof value === 'boolean') && String(value).trim() !== '') return String(value);
-      }
-      return '';
-    }
-
-    function fmt(value) {
-      if (!exists(value)) return '';
-      if (typeof value === 'object') return Object.values(value).filter(exists).slice(0, 3).map(fmt).join(' · ');
-      return String(value);
-    }
-
-    async function updateTariffs() {
-      const estadoTarifarios = $('estadoTarifarios');
-      const listaTarifarios = $('listaTarifarios');
-
-      estadoTarifarios.className = 'status';
-      estadoTarifarios.textContent = 'A carregar tarifários...';
-      listaTarifarios.innerHTML = '';
-
-      try {
-        const data = await getJson(apiTariffs);
-        const items = list(data).slice(0, 8);
-        if (!items.length) throw new Error('sem dados');
-
-        listaTarifarios.innerHTML = items
-          .map((tariff, index) => {
-            const title = firstText(tariff, ['ceme', 'operator', 'provider', 'supplier', 'name', 'title', 'tariff_name', 'tariff']) || 'Tarifário ' + (index + 1);
-            const prices = flat(tariff)
-              .filter(([key, value]) => {
-                const cleanKey = norm(key);
-                const numberValue = n(value);
-                return Number.isFinite(numberValue) && numberValue !== 0 && (cleanKey.includes('price') || cleanKey.includes('preco') || cleanKey.includes('eur') || cleanKey.includes('fee') || cleanKey.includes('kwh') || cleanKey.includes('min'));
-              })
-              .slice(0, 3);
-
-            return `<article class="tariff"><b>${fmt(title)}</b>${prices.map(item => `<div><span class="price">${item[0].replace(/_/g, ' ')}:</span> ${fmt(item[1])}</div>`).join('') || '<div>Consultar detalhes na API</div>'}</article>`;
-          })
-          .join('');
-
-        estadoTarifarios.className = 'status ok';
-        estadoTarifarios.textContent = 'Tarifários carregados. Confirme sempre o preço final na aplicação do operador.';
-      } catch (error) {
-        console.warn(error);
-        estadoTarifarios.className = 'status bad';
-        estadoTarifarios.textContent = 'Não foi possível carregar os tarifários diretamente. Use o botão “Abrir dados da API”.';
-        listaTarifarios.innerHTML = '<article class="tariff">Sem dados disponíveis.</article>';
-      }
-    }
-
-    $('potencia').addEventListener('change', () => {
-      $('linhaCustom').style.display = $('potencia').value === 'custom' ? 'block' : 'none';
-    });
-    $('tipoCombustivel').addEventListener('change', syncFuel);
-    $('precoGasolina95').addEventListener('input', syncFuel);
-    $('precoGasoleoSimples').addEventListener('input', syncFuel);
-    $('btnCombustiveis').addEventListener('click', updateFuel);
-    $('btnCalcular').addEventListener('click', calc);
-    $('btnImprimir').addEventListener('click', () => window.print());
-    $('btnPartilhar').addEventListener('click', async () => {
-      const text = 'Comparador de Custos: Elétrico vs Combustão\n' + $('resultado').innerText + '\n' + location.href;
-
-      if (navigator.share) {
-        try {
-          await navigator.share({ title: 'Resultados do simulador', text });
-          return;
-        } catch (error) {
-          console.warn(error);
-        }
-      }
-
-      if (navigator.clipboard) {
-        await navigator.clipboard.writeText(text);
-        alert('Resultado copiado.');
-      }
-    });
-    $('btnCarregadores').addEventListener('click', useLocation);
-    $('btnTarifarios').addEventListener('click', updateTariffs);
-
-    syncFuel();
-    updateFuel();
-    updateTariffs();
-  </script>
+    </details>
+    <div class="more">
+      <a href="carga.html">Simular uma carga e encontrar postos <span aria-hidden="true">→</span></a>
+      <div class="result-actions" id="resultActions" hidden>
+        <button type="button" id="share">Partilhar resultado</button>
+        <button type="button" id="print">Imprimir</button>
+      </div>
+      <p id="shareStatus" role="status"></p>
+      <textarea id="shareText" aria-label="Texto para partilhar" readonly hidden></textarea>
+    </div>
+  </main>
 </body>
 </html>
