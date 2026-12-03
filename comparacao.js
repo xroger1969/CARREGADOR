@@ -24,11 +24,18 @@ function selected(group) {
 
 function readValue(id) {
   const raw = byId(id).value.trim();
-  const normalized = id === "distance" ? raw.replace(/[\u0020\u00a0\u202f]/g, "") : raw.replace(",", ".");
+  if (id === "distance") {
+    const grouped = raw.replace(/[\u00a0\u202f]/g, " ");
+    const integer = /^\d+$/.test(grouped);
+    const thousands = /^\d{1,3}(?:\.\d{3})+$/.test(grouped) || /^\d{1,3}(?: \d{3})+$/.test(grouped);
+    if (!integer && !thousands) return NaN;
+    const value = Number(grouped.replace(/[ .]/g, ""));
+    return Number.isSafeInteger(value) ? value : NaN;
+  }
+  const normalized = raw.replace(",", ".");
   if (!/^\d+(?:\.\d+)?$/.test(normalized)) return NaN;
   const value = Number(normalized);
   if (!Number.isFinite(value)) return NaN;
-  if (id === "distance" && !Number.isSafeInteger(value)) return NaN;
   if ((id === "evUse" || id === "fuelUse") && value <= 0) return NaN;
   return value;
 }
