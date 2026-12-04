@@ -168,12 +168,11 @@
 
       <section class="card full">
         <h2>5. Tarifários de carregamento</h2>
-        <p class="muted">Consulta através da API Aberta.</p>
+        <p class="muted">Fonte dos tarifários: API Aberta.</p>
         <div class="buttons">
           <button id="btnTarifarios" class="btn2" type="button">Atualizar tarifários</button>
-          <a class="btn btn3" href="https://api.apiaberta.pt/v1/ev/tariffs" target="_blank" rel="noopener">Abrir dados da API</a>
         </div>
-        <div id="estadoTarifarios" class="status">A carregar tarifários da API Aberta...</div>
+        <div id="estadoTarifarios" class="status" role="status" aria-live="polite">A carregar tarifários...</div>
         <div id="listaTarifarios" class="tariffs"></div>
       </section>
     </main>
@@ -539,7 +538,7 @@
               line.textContent = key.replace(/_/g, ' ') + ': ' + fmt(value);
               card.append(line);
             }
-            if (!prices.length) card.append(document.createElement('br'), 'Consultar detalhes na API');
+            if (!prices.length) card.append(document.createElement('br'), 'Sem valores para apresentar. Consulte a aplicação do operador.');
             return card;
           }));
 
@@ -548,7 +547,7 @@
       } catch (error) {
         console.warn(error);
         estadoTarifarios.className = 'status bad';
-        estadoTarifarios.textContent = 'Não foi possível carregar os tarifários diretamente. Use o botão “Abrir dados da API”.';
+        estadoTarifarios.textContent = 'Não foi possível atualizar os tarifários. Tente novamente ou consulte a aplicação do operador.';
         listaTarifarios.innerHTML = '<article class="tariff">Sem dados disponíveis.</article>';
       }
     }
