@@ -1,12 +1,12 @@
 {
-  "gasolina95": 1.888,
-  "gasoleoSimples": 1.987,
-  "data": "2026-12-16",
+  "gasolina95": 1.889,
+  "gasoleoSimples": 1.986,
+  "data": "2026-12-17",
   "fonte": "DGEG (Setúbal)",
   "distrito": "15",
-  "atualizadoEm": "2026-12-16T17:24:55.831Z",
+  "atualizadoEm": "2026-12-17T13:28:46.719Z",
   "amostra": {
     "gasolina95": 193,
-    "gasoleoSimples": 181
+    "gasoleoSimples": 180
   }
 }
